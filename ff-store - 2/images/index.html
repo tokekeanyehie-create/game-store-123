@@ -1,0 +1,158 @@
+// =============================
+// FULL WEBSITE - COPY EVERYTHING
+// =============================
+// 1️⃣ Create new Vite React app:
+// npm create vite@latest neurogames -- --template react
+// cd neurogames
+// npm install
+// npm install framer-motion
+// Replace ALL files with the code below
+
+// =============================
+// package.json
+// =============================
+{
+  "name": "neurogames",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^11.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "vite": "^5.0.0"
+  }
+}
+
+// =============================
+// index.html
+// =============================
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NeuroGames Market</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body { margin:0; font-family: Arial; background:#070B1A; color:white }
+      button { cursor:pointer }
+    </style>
+  </head>
+  <body>
+    // =============================
+// vite.config.js
+// =============================
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+export default defineConfig({ plugins: [react()] })
+
+// =============================
+// src/main.jsx
+// =============================
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+
+// =============================
+// src/App.jsx
+// =============================
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const products = [
+  { game: "Fortnite", details: "Level 150+ • 45 Skins", price: "$35" },
+  { game: "Valorant", details: "Diamond Rank • Premium Skins", price: "$50" },
+  { game: "Free Fire", details: "Level 70 • Elite Pass", price: "$20" },
+  { game: "Steam", details: "15 Paid Games", price: "$40" },
+];
+
+export default function App(){
+  const [page,setPage]=useState("home");
+
+  const Btn = ({children,onClick}) => (
+    <button onClick={onClick} style={{padding:12,margin:6,background:"#00F5FF",border:"none",borderRadius:6,fontWeight:"bold"}}>{children}</button>
+  );
+
+  const Navbar=()=> (
+    <div style={{display:"flex",justifyContent:"space-between",padding:20,borderBottom:"1px solid cyan"}}>
+      <h2>🤖 NeuroGames</h2>
+      <div>
+        <Btn onClick={()=>setPage("home")}>Home</Btn>
+        <Btn onClick={()=>setPage("shop")}>Shop</Btn>
+        <Btn onClick={()=>setPage("sell")}>Sell</Btn>
+        <Btn onClick={()=>setPage("login")}>Login</Btn>
+      </div>
+    </div>
+  );
+
+  const Home=()=> (
+    <div style={{textAlign:"center",padding:60}}>
+      <motion.h1 initial={{opacity:0,y:-40}} animate={{opacity:1,y:0}}>
+        Buy Verified Gaming Accounts
+      </motion.h1>
+      <p>AI Protected • Instant Delivery • Secure Payments</p>
+      <Btn onClick={()=>setPage("shop")}>Browse Shop</Btn>
+    </div>
+  );
+
+  const Shop=()=> (
+    <div style={{padding:40}}>
+      <h2>Shop Accounts</h2>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:20}}>
+        {products.map((p,i)=> (
+          <div key={i} style={{border:"1px solid purple",padding:20,borderRadius:10}}>
+            <h3>{p.game}</h3>
+            <p>{p.details}</p>
+            <h2 style={{color:"cyan"}}>{p.price}</h2>
+            <Btn>Buy Now</Btn>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const Sell=()=> (
+    <div style={{padding:40,textAlign:"center"}}>
+      <h2>Sell Your Account</h2>
+      <input placeholder="Game" style={{padding:10,margin:10}}/><br/>
+      <input placeholder="Details" style={{padding:10,margin:10}}/><br/>
+      <input placeholder="Price" style={{padding:10,margin:10}}/><br/>
+      <Btn>Submit</Btn>
+    </div>
+  );
+
+  const Login=()=> (
+    <div style={{padding:40,textAlign:"center"}}>
+      <h2>Login</h2>
+      <input placeholder="Email" style={{padding:10,margin:10}}/><br/>
+      <input placeholder="Password" type="password" style={{padding:10,margin:10}}/><br/>
+      <Btn>Login</Btn>
+    </div>
+  );
+
+  return (
+    <div>
+      <Navbar/>
+      {page==="home"&&<Home/>}
+      {page==="shop"&&<Shop/>}
+      {page==="sell"&&<Sell/>}
+      {page==="login"&&<Login/>}
+      <footer style={{textAlign:"center",padding:30,marginTop:50,borderTop:"1px solid cyan"}}>
+        © 2026 NeuroGames Market
+      </footer>
+    </div>
+  );
+}
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
